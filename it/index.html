@@ -104,7 +104,7 @@
             color: #707580;
             margin-top: 20px;
         }
-        /* ==========================================================================
+   /* ==========================================================================
    STEP 1: BOX EDIZIONI
    ========================================================================== */
 .sezione-edizioni {
@@ -172,6 +172,95 @@
         grid-template-columns: 1fr;
     }
 }
+/* Disattiva l'effetto sollevamento sulla card del carousel */
+.no-hover-lift:hover {
+    transform: none !important;
+}
+
+/* Contenitore principale della galleria */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 250px; /* Puoi regolare questa altezza a tuo piacimento */
+    overflow: hidden;
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+    background-color: #111111;
+    box-sizing: border-box;
+}
+
+/* Regole per l'effetto dissolvenza delle immagini (Fade) */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active { 
+    opacity: 1; 
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Frecce di navigazione (Avanti / Indietro) */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #D4AF37;
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.prev:hover, .next:hover { 
+    background-color: rgba(212, 175, 55, 0.8); 
+    color: #000000; 
+}
+
+.prev { 
+    left: 0; 
+    border-radius: 0 5px 5px 0; 
+}
+
+.next { 
+    right: 0; 
+    border-radius: 5px 0 0 5px; 
+}
+
+/* Indicatore a pallini (Dots) in basso */
+.dots-container {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+}
+
+.dot {
+    height: 12px; 
+    width: 12px; 
+    margin: 0 5px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.6s ease;
+}
+
+.dot.active { 
+    background-color: #D4AF37; 
+}
     </style>
 </head>
 <body>
@@ -216,6 +305,80 @@
             &copy; 2027 Gobetti Volta Corse &bull; STEM Racing Italy
         </p>
     </div>
+    <!-- SEZIONE GALLERIA IN PRIMO PIANO (SOTTO IL WORK IN PROGRESS) -->
+
+    <div class="carousel-container" style="border:none; height: 220px; padding: 0; margin-top:30px;">
+        <!-- Le slide con le foto dei ragazzi al lavoro -->
+        <div class="slide active"><img src="img/work-in-progress/Foto01.jpg" alt="Ragazzi al lavoro 1"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto02.jpg" alt="Ragazzi al lavoro 2"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto03.jpg" alt="Ragazzi al lavoro 3"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto04.jpg" alt="Ragazzi al lavoro 4"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto05.jpg" alt="Ragazzi al lavoro 5"></div>
+
+        <!-- Frecce Avanti / Indietro -->
+        <button class="prev" onclick="cambiaSlide(-1)">&#10094;</button>
+        <button class="next" onclick="cambiaSlide(1)">&#10095;</button>
+
+        <!-- Pallini di navigazione (Dots) -->
+        <div class="dots-container">
+            <span class="dot active" onclick="vaiAllaSlide(0)"></span>
+            <span class="dot" onclick="vaiAllaSlide(1)"></span>
+            <span class="dot" onclick="vaiAllaSlide(2)"></span>
+            <span class="dot" onclick="vaiAllaSlide(3)"></span>
+            <span class="dot" onclick="vaiAllaSlide(4)"></span>
+        </div>
+    </div>
 </main>
+<script>
+let indiceSlideCorrente = 0;
+let timerCarousel;
+
+function mostraSlide(n) {
+    const slides = document.querySelectorAll('.carousel-container .slide');
+    const dots = document.querySelectorAll('.dots-container .dot');
+    
+    if (slides.length === 0) return;
+
+    if (n >= slides.length) { 
+        indiceSlideCorrente = 0; 
+    } else if (n < 0) { 
+        indiceSlideCorrente = slides.length - 1; 
+    } else { 
+        indiceSlideCorrente = n; 
+    }
+
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    slides[indiceSlideCorrente].classList.add('active');
+    if (dots[indiceSlideCorrente]) {
+        dots[indiceSlideCorrente].classList.add('active');
+    }
+}
+
+function cambiaSlide(n) {
+    mostraSlide(indiceSlideCorrente + n);
+    resetTimerCarousel();
+}
+
+function vaiAllaSlide(n) {
+    mostraSlide(n);
+    resetTimerCarousel();
+}
+
+function avviaTimerCarousel() {
+    timerCarousel = setInterval(() => {
+        mostraSlide(indiceSlideCorrente + 1);
+    }, 4000); // Cambio automatico ogni 4 secondi
+}
+
+function resetTimerCarousel() {
+    clearInterval(timerCarousel);
+    avviaTimerCarousel();
+}
+
+// Avvio automatico del ciclo al caricamento della pagina
+document.addEventListener('DOMContentLoaded', avviaTimerCarousel);
+</script>
 </body>
 </html>
