@@ -261,6 +261,17 @@
 .dot.active { 
     background-color: #D4AF37; 
 }
+/* Assicura lo scorrimento verticale della pagina */
+html, body {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Aggiunge spazio in fondo alla pagina per permettere di scorrere oltre il bordo */
+main {
+    padding-bottom: 60px !important;
+}
 /* ==========================================================================
    ADATTAMENTO RESPONSIVE PER SMARTPHONE (Schermi <= 768px)
    ========================================================================== */
@@ -289,16 +300,24 @@
         font-size: 20px;
     }
 }
-/* Assicura lo scorrimento verticale della pagina */
+/* 1. Sblocco generale dello scorrimento verticale su mobile */
 html, body {
     overflow-y: auto !important;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
+    overflow-x: hidden !important;
+    height: auto !important;
+    -webkit-overflow-scrolling: touch;
 }
 
-/* Aggiunge spazio in fondo alla pagina per permettere di scorrere oltre il bordo */
-main {
-    padding-bottom: 60px !important;
+/* 2. Permette di far scorrere la pagina anche toccando sopra la galleria */
+.carousel-container, .slide, .slide img {
+    touch-action: pan-y !important;
+}
+
+/* 3. Spazio extra in fondo per superare la barra inferiore del browser mobile */
+@media (max-width: 768px) {
+    main {
+        padding-bottom: 90px !important;
+    }
 }
     </style>
 </head>
@@ -348,11 +367,11 @@ main {
 
     <div class="carousel-container" style="border:none; height: 220px; padding: 0; margin-top:30px;">
         <!-- Le slide con le foto dei ragazzi al lavoro -->
-        <div class="slide active"><img src="../img/work-in-progress/Foto01.jpg" alt="Ragazzi al lavoro 1"></div>
-        <div class="slide"><img src="../img/work-in-progress/Foto02.jpg" alt="Ragazzi al lavoro 2"></div>
-        <div class="slide"><img src="../img/work-in-progress/Foto03.jpg" alt="Ragazzi al lavoro 3"></div>
-        <div class="slide"><img src="../img/work-in-progress/Foto04.jpg" alt="Ragazzi al lavoro 4"></div>
-        <div class="slide"><img src="../img/work-in-progress/Foto05.jpg" alt="Ragazzi al lavoro 5"></div>
+        <div class="slide active"><img src="img/work-in-progress/Foto01.jpg" alt="Ragazzi al lavoro 1"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto02.jpg" alt="Ragazzi al lavoro 2"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto03.jpg" alt="Ragazzi al lavoro 3"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto04.jpg" alt="Ragazzi al lavoro 4"></div>
+        <div class="slide"><img src="img/work-in-progress/Foto05.jpg" alt="Ragazzi al lavoro 5"></div>
 
         <!-- Frecce Avanti / Indietro -->
         <button class="prev" onclick="cambiaSlide(-1)">&#10094;</button>
