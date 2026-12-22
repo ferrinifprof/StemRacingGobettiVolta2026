@@ -32,7 +32,7 @@
         }
 
         .container {
-            max-width: 600px;
+            max-width: 660px;
             width: 100%;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.09);
@@ -104,10 +104,102 @@
             color: #707580;
             margin-top: 20px;
         }
+        /* ==========================================================================
+   STEP 1: BOX EDIZIONI
+   ========================================================================== */
+.sezione-edizioni {
+    width: 100%;            /* Occupa esattamente la stessa larghezza del blocco sotto */
+    margin: 0 0 25px 0;     /* Spazio verticale prima del box sottostante */
+    box-sizing: border-box;
+}
+
+.griglia-edizioni {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonne di pari larghezza */
+    gap: 15px;               /* Spazio tra i 3 box */
+    width: 100%;
+    box-sizing: border-box;
+}
+.box-edizione {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid #D4AF37;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.box-edizione:hover {
+    background-color: rgba(212, 175, 55, 0.15);
+    transform: translateY(-3px);
+}
+
+.box-edizione.attivo {
+    background-color: rgba(212, 175, 55, 0.1);
+    border-width: 2px;
+}
+
+.anno-edizione {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #D4AF37;
+    letter-spacing: 1px;
+}
+
+.stato-edizione {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    letter-spacing: 1px;
+}
+
+.stato-edizione.passato { background-color: #333; color: #aaa; }
+.stato-edizione.corrente { background-color: #D4AF37; color: #000; }
+.stato-edizione.futuro { border: 1px solid #D4AF37; color: #D4AF37; }
+
+/* Adattamento per dispositivi mobili */
+@media (max-width: 768px) {
+    .griglia-edizioni {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 </head>
 <body>
+<main>
+     <!-- SEZIONE EDIZIONI (STEP 1) -->
+  <section class="sezione-edizioni">
+    <div class="griglia-edizioni">
+      
+      <!-- Box 2024/2025 -->
+      <a href="index.html" class="box-edizione">
+        <span class="anno-edizione">2024 / 2025</span>
+        <span class="stato-edizione passato">Archivio</span>
+      </a>
 
+      <!-- Box 2025/2026 -->
+      <a href="index.html" class="box-edizione attivo">
+        <span class="anno-edizione">2025 / 2026</span>
+        <span class="stato-edizione corrente">Edizione Terminata</span>
+      </a>
+
+      <!-- Box 2026/2027 -->
+      <a href="index.html" class="box-edizione">
+        <span class="anno-edizione">2026 / 2027</span>
+        <span class="stato-edizione futuro">In sviluppo</span>
+      </a>
+
+    </div>
+  </section>
     <div class="container">
         <div class="badge">Work in Progress</div>
         <h1>Gobetti Volta <span>Corse</span></h1>
@@ -124,6 +216,6 @@
             &copy; 2027 Gobetti Volta Corse &bull; STEM Racing Italy
         </p>
     </div>
-
+</main>
 </body>
 </html>
