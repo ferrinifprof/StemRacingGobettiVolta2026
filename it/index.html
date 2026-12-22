@@ -261,6 +261,34 @@
 .dot.active { 
     background-color: #D4AF37; 
 }
+/* ==========================================================================
+   ADATTAMENTO RESPONSIVE PER SMARTPHONE (Schermi <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+
+    /* 1. I 3 box edizioni passano da 3 colonne a 1 colonna unica */
+    .griglia-edizioni {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .box-edizione {
+        padding: 12px;
+        flex-direction: row; /* Dispone anno e badge sulla stessa riga su mobile */
+        justify-content: space-between;
+    }
+
+    /* 2. Riduzione altezza del Carousel per proporzione mobile */
+    .carousel-container {
+        height: 190px;
+    }
+
+    /* 3. Frecce della galleria leggermente più ampie per il tocco con le dita */
+    .prev, .next {
+        padding: 10px 14px;
+        font-size: 20px;
+    }
+}
     </style>
 </head>
 <body>
