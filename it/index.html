@@ -289,6 +289,17 @@
         font-size: 20px;
     }
 }
+/* Assicura lo scorrimento verticale della pagina */
+html, body {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Aggiunge spazio in fondo alla pagina per permettere di scorrere oltre il bordo */
+main {
+    padding-bottom: 60px !important;
+}
     </style>
 </head>
 <body>
